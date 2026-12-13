@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LKPD: Kalimat Terbuka dan Tertutup</title>
+<meta name="claude:search" content="Lembar Kerja Peserta Didik (LKPD) matematika berbasis Problem Based Learning tentang kalimat terbuka, kalimat tertutup, dan persamaan linear satu variabel (PLSV). Siswa mengisi empat tahap, satu tampilan per tahap, dengan tabel, isian, mesin bilangan interaktif, dan permainan mengumpulkan kartu PLSV ke dalam peti. Tampilan bersih berwarna hijau tosca, mirip lembar kerja interaktif.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eef4f2; --card:#ffffff; --ink:#14302b; --mute:#52706a; --line:#cfe0db;
+  --pri:#0f766e; --pri-ink:#ffffff; --soft:#e2f1ed; --accent:#f0b429; --field:#f8fbfa;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c1a; --card:#162825; --ink:#e3f1ee; --mute:#9bb8b1; --line:#2a4540;
+    --pri:#2dd4bf; --pri-ink:#062925; --soft:#1b3430; --accent:#f0b429; --field:#112321; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c1a; --card:#162825; --ink:#e3f1ee; --mute:#9bb8b1; --line:#2a4540;
+  --pri:#2dd4bf; --pri-ink:#062925; --soft:#1b3430; --accent:#f0b429; --field:#112321; color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --card:#162825; } }
+html{height:auto;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+header.top{padding:28px 0 16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;margin:0 0 4px;font-weight:600}
+.sub{margin:0;color:var(--pri);font-weight:500;font-size:1.05rem}
+.ident{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:18px 0 12px}
+.ident label{font-size:.85rem;color:var(--mute);display:block;margin-bottom:2px}
+.petunjuk{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:0;font-size:.95rem}
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav.steps button{font:inherit;font-size:.82rem;border:2px solid var(--line);background:var(--card);color:var(--mute);border-radius:10px;padding:8px 4px;cursor:pointer;line-height:1.25;text-align:center}
+nav.steps button b{display:block;font-size:1rem;color:var(--ink)}
+nav.steps button[aria-current="step"]{border-color:var(--pri);background:var(--pri);color:var(--pri-ink)}
+nav.steps button[aria-current="step"] b{color:var(--pri-ink)}
+nav.steps button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section.stage{display:none;padding-top:8px}
+section.stage.on{display:block}
+h2{font-size:1.4rem;margin:8px 0 14px;font-weight:600}
+h3{font-size:1.1rem;margin:0 0 10px;font-weight:600;color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.masalah{font-size:1.05rem;border-left:4px solid var(--pri);padding-left:14px;margin:0 0 16px}
+input,select,textarea{font:inherit;font-size:.95rem;width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:44px}
+.f{margin-bottom:12px}
+.f>span{display:block;font-weight:500;margin-bottom:4px}
+.item{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.item:first-of-type{border-top:0}
+.item .q{grid-column:1/-1;display:flex;gap:10px}
+.item .q i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:600;font-size:.85rem;display:grid;place-items:center}
+.item .why{grid-column:1/-1}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{color:var(--mute);font-size:.88rem;margin:0 0 8px}
+.bal{display:grid;grid-template-columns:70px 1fr 70px 1fr 1fr;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.bal.head{border-top:0;font-size:.8rem;color:var(--mute);padding-bottom:4px}
+.bal .x{font-weight:600;font-size:1.05rem}
+.bal .fix{text-align:center;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.pair:first-of-type{border-top:0}
+.pair .e{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.15rem;background:var(--soft);border-radius:8px;padding:6px 12px;text-align:right}
+.set{display:flex;align-items:center;gap:8px;margin-top:10px}
+.set input{max-width:200px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn{font:inherit;font-weight:500;border:2px solid var(--pri);background:var(--pri);color:var(--pri-ink);border-radius:10px;padding:10px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn[disabled]{visibility:hidden}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.tools .btn{font-size:.82rem;padding:6px 12px}
+.scale{background:var(--soft);border-radius:12px;padding:12px;margin:8px 0 14px}
+.scale svg{display:block;width:100%;max-width:420px;margin:0 auto;height:auto}
+.scale .ctl{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px;flex-wrap:wrap;font-weight:500}
+.scale .ctl input{width:130px;text-align:center}
+.scale .ctl .btn{padding:4px 14px;font-size:1.1rem;line-height:1.3}
+.scale .st{text-align:center;font-weight:500;min-height:1.6em;margin-top:4px}
+.beam,.pan{transform-origin:0 0;transition:transform .6s ease}
+.sb-pil{fill:var(--ink)}
+.sb-beam{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.sb-str{stroke:var(--mute);stroke-width:1.5}
+.sb-plate{fill:var(--pri)}
+.sb-box{fill:var(--card);stroke:var(--line)}
+.sb-txt{fill:var(--ink);font-size:12.5px;font-weight:500;text-anchor:middle;font-family:inherit}
+.match{--gap:72px;--d:28px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:var(--gap)}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.mlines line{stroke:var(--pri);stroke-width:3;stroke-linecap:round}
+.mlines line.tmp{stroke:var(--accent);stroke-dasharray:6 5}
+.mcol{display:flex;flex-direction:column}
+.mcol.r{justify-content:space-around;gap:8px}
+.mi{position:relative;display:flex;align-items:center;min-height:46px;padding:3px 0}
+.mi .e{flex:1;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.1rem;background:var(--soft);border-radius:8px;padding:6px 12px;text-align:right}
+.mr{position:relative;display:flex;align-items:center;min-height:46px;background:var(--soft);border-radius:8px;padding:6px 10px;font-size:.9rem;line-height:1.35}
+.dot{position:absolute;top:50%;transform:translateY(-50%);width:var(--d);height:var(--d);border:0;padding:0;background:transparent;cursor:pointer;z-index:2;touch-action:none}
+.dot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px solid var(--pri);background:var(--card)}
+.dot.on::after{background:var(--pri)}
+.dot.sel::after{background:var(--accent);border-color:var(--accent)}
+.dot[data-s="L"]{right:calc(var(--d)/-2 - 6px)}
+.dot[data-s="R"]{left:calc(var(--d)/-2 - 6px)}
+@media (max-width:600px){.match{--gap:56px}.match .mi .e{font-size:.95rem;padding:6px 8px}.match .mr{font-size:.8rem;padding:6px 8px}}
+.mi{cursor:pointer}
+.mi.sel .e,.mr.sel{outline:3px solid var(--accent)}
+@media (prefers-reduced-motion:reduce){.beam,.pan{transition:none}}
+@media (max-width:600px){
+  .ident{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+  .bal{grid-template-columns:44px 1fr 44px 1fr;}
+  .bal .tf{grid-column:2/-1}
+  .bal.head{display:none}
+  .pair{grid-template-columns:1fr}
+  .pair .e{text-align:left}
+  nav.steps button span{display:none}
+}
+@media (prefers-reduced-motion:no-preference){ section.stage.on{animation:in .18s ease-out} @keyframes in{from{opacity:.2}to{opacity:1}} }
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.chat p{margin:0;max-width:85%;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.chat p.A{align-self:flex-end;background:var(--soft)}
+.chat b{display:block;color:var(--pri);font-size:.82rem}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.deck button{font-family:"Cambria Math",Georgia,serif;font-size:1.15rem;min-height:72px;border:2px solid var(--line);border-bottom-width:5px;border-radius:12px;background:var(--field);color:var(--ink);cursor:pointer}
+.deck button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);transform:translateY(-3px)}
+.chest{border:3px dashed var(--accent);border-radius:14px;padding:12px;margin-bottom:10px}
+#isi{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#isi span{background:var(--soft);border-radius:8px;padding:2px 10px}
+mark{background:#ffe08a;color:#14302b;border-radius:4px;padding:1px 3px}
+.fokus{border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:16px;background:var(--card)}
+.fokus b{display:block;color:var(--pri)}
+.mesin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--field)}
+.mesin input{width:72px;text-align:center}
+.mesin select{width:auto;flex:1 1 200px}
+.bola{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#14302b;font-weight:600;display:grid;place-items:center}
+.op{font-weight:600;color:var(--pri);white-space:nowrap}
+.lampu{min-width:170px;font-weight:500}
+.wajib{outline:3px solid #e03131!important;outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>LKPD</h1>
+  <p class="sub">Kalimat Terbuka dan Tertutup</p>
+  <div class="ident">
+    <div><label for="kel">Kelompok</label><input id="kel" data-k="kelompok" placeholder="Nama atau nomor kelompok"></div>
+    <div><label for="ang">Anggota</label><input id="ang" data-k="anggota" placeholder="Nama anggota kelompok"></div>
+  </div>
+  <p class="petunjuk"><b>Petunjuk:</b> baca masalah, diskusikan, lalu tulis alasan pada setiap jawaban.</p>
+</header>
+
+<nav class="steps" aria-label="Tahap LKPD" id="steps"></nav>
+
+<main>
+<!-- Tahap 1 -->
+<section class="stage" id="tahap-1" aria-labelledby="h1s">
+  <h2 id="h1s">Tahap 1: Orientasi pada Masalah</h2>
+  <p class="hint">Bacalah percakapan Humam dan Aldo berikut.</p>
+  <div class="chat">
+    <p class="H"><b>Humam</b>Aldo, siapakah presiden ketiga Republik Indonesia?</p>
+    <p class="A"><b>Aldo</b>Itu pertanyaan sederhana, Mam. Presiden ketiga RI ini adalah Bapak B.J. Habibie.</p>
+    <p class="H"><b>Humam</b>Mantap. Apakah kamu tahu nama lengkapnya?</p>
+    <p class="A"><b>Aldo</b>Nama lengkapnya adalah Prof. Dr. Ir. H. B.J. Habibie, kurang lebih begitu. Sekarang giliranku, siapakah W.R. Supratman?</p>
+    <p class="H"><b>Humam</b>W.R. Supratman adalah pencipta lagu kebangsaan Indonesia Raya dan dinyanyikan saat ikrar Sumpah Pemuda.</p>
+    <p class="A"><b>Aldo</b>Jawabanmu luar biasa, Mam. Bagaimana kalau sekarang pertanyaan tentang matematika, karena katanya kamu pandai matematika. <mark>Suatu bilangan jika dikalikan 3 dan kemudian dikurangi dengan 5 sama dengan 10. Bilangan berapakah itu?</mark></p>
+    <p class="H"><b>Humam</b>Ehmm, sebentar Al. Bilangan yang kamu maksud adalah 5, bukan? 5 dikali 3, lalu dikurangi 5 sama dengan 10. Benar kan? Sekarang giliranku untuk bertanya kepadamu yang kata Bu Guru selalu mendapat nilai memuaskan. Bilangan yang dikalikan dengan ¾ kemudian dikurangi dengan kelipatannya dan ditambah 1 sama dengan 6. Bilangan berapakah itu?</p>
+    <p class="A"><b>Aldo</b>Ohh, curang kamu Mam, sulit sekali pertanyaanmu. Tapi tenang, saya hitung bilangan yang ada dalam pikiranmu adalah 4. Karena 4 dikalikan dengan ¾, kemudian dikurangi dengan 2 kali 4 serta ditambah 1, maka hasilnya 4. Benarkah tebakanku?</p>
+    <p class="H"><b>Humam</b>Itu hampir benar. Jawaban yang benar adalah negatif empat (−4).</p>
+    <p class="A"><b>Aldo</b>Sama sajalah, tidak cukup buruk jawabanku.</p>
+  </div>
+  <div class="fokus"><b>🔍 Fokus masalah</b>Humam mendapat tebakan: “Suatu bilangan dikalikan 3, lalu dikurangi 5, sama dengan 10. Bilangan berapakah itu?”<br><small>Tuliskan yang diketahui dan ditanyakan dari bagian ini.</small></div>
+  <div class="card">
+    <div class="f"><label for="dik"><span>Diketahui</span></label><textarea id="dik" data-k="t1_dik" rows="3"></textarea></div>
+    <div class="f"><label for="dit"><span>Ditanyakan</span></label><textarea id="dit" data-k="t1_dit" rows="3"></textarea></div>
+  </div>
+</section>
+
+<!-- Tahap 2 -->
+<section class="stage" id="tahap-2" aria-labelledby="h2s">
+  <h2 id="h2s">Tahap 2: Penyelidikan</h2>
+
+  <div class="card">
+    <h3>Kegiatan 1: Detektif Kalimat</h3>
+    <div class="petunjuk" style="margin-bottom:8px"><b>Keterangan:</b> untuk setiap kalimat, isi:
+      <ol style="margin:4px 0 0;padding-left:20px">
+        <li><b>Jenis kalimat:</b> Terbuka / Tertutup</li>
+        <li><b>Nilai kebenaran:</b> Benar / Salah / Belum dapat ditentukan</li>
+        <li><b>Alasan</b> jawabanmu</li>
+      </ol>
+    </div>
+    <div id="k1"></div>
+  </div>
+
+  <div class="card">
+    <h3>Kegiatan 2: Mesin Bilangan ⚙️</h3>
+    <p class="hint">Masukkan tiap bilangan ke mesin: <b>kalikan 3</b>, lalu <b>kurangi 5</b>. Bilangan mana yang keluar menjadi <b>10</b>? (3x − 5 = 10)</p>
+    <div id="k2"></div>
+    <div class="set"><label for="hp">Himpunan penyelesaian: {</label><input id="hp" data-k="k2_hp" aria-label="Himpunan penyelesaian"><span>}</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Kegiatan 3: Membuat Model</h3>
+    <p class="hint" style="color:var(--ink);font-size:1rem">Ahmad dan Dhoni adalah teman dekat yang akan membeli buku dengan mengumpulkan uang saku selama beberapa hari. Uang Ahmad adalah Rp. 108.000,00. Total uang keduanya Rp 220.000,00.</p>
+    <div class="f"><label for="k3a"><span>1. Misalkan</span></label><input id="k3a" data-k="k3_1"></div>
+    <div class="f"><label for="k3b"><span>2. Persamaan:</span></label><input id="k3b" data-k="k3_2"></div>
+    <div class="f"><label for="k3c"><span>3. Penyelesaian:</span></label><input id="k3c" data-k="k3_3"></div>
+    <div class="f"><label for="k3d"><span>4. Periksa dengan mengganti nilai variabel:</span></label><input id="k3d" data-k="k3_4"></div>
+  </div>
+
+  <div class="card">
+    <h3>Kegiatan 4: Berburu Harta PLSV 🏴‍☠️</h3>
+    <p class="hint">Ketuk kartu yang menurutmu <b>PLSV</b> untuk memasukkannya ke peti. Ketuk lagi untuk mengeluarkannya.</p>
+    <div class="deck" id="k4"></div>
+    <div class="chest"><b>🧰 Peti PLSV: <span id="jml">0</span> kartu</b><div id="isi"></div></div>
+    <div class="tools" style="margin:0 0 8px"><button class="btn ghost" id="k4clear" type="button">Kosongkan peti</button><button class="btn" id="k4cek" type="button">Buka peti (cek)</button></div>
+    <p id="k4msg" role="status" style="margin:0 0 12px;font-weight:500"></p>
+    <div class="f"><label for="ciri"><span>Apa ciri-ciri kartu di dalam petimu?</span></label><textarea id="ciri" data-k="k4_ciri" rows="2"></textarea></div>
+  </div>
+</section>
+
+<!-- Tahap 3 -->
+<section class="stage" id="tahap-3" aria-labelledby="h3s">
+  <h2 id="h3s">Tahap 3: Menyajikan Hasil</h2>
+  <div class="card">
+    <p class="masalah">Humam mendapat tebakan: “Suatu bilangan dikalikan 3, lalu dikurangi 5, sama dengan 10. Bilangan berapakah itu?”</p>
+    <div class="f"><label for="a1"><span>Variabel:</span></label><input id="a1" data-k="t3a_v"></div>
+    <div class="f"><label for="a2"><span>Persamaan:</span></label><input id="a2" data-k="t3a_p"></div>
+    <div class="f"><label for="a3"><span>Penyelesaian:</span></label><input id="a3" data-k="t3a_s"></div>
+  </div>
+  <div class="card">
+    <p class="masalah">Ahmad dan Dhoni mengumpulkan uang saku untuk membeli buku. Uang Ahmad Rp108.000,00 dan jumlah uang keduanya Rp220.000,00. Berapa uang Dhoni?</p>
+    <div class="f"><label for="b1"><span>Variabel:</span></label><input id="b1" data-k="t3b_v"></div>
+    <div class="f"><label for="b2"><span>Persamaan:</span></label><input id="b2" data-k="t3b_p"></div>
+    <div class="f"><label for="b3"><span>Penyelesaian:</span></label><input id="b3" data-k="t3b_s"></div>
+  </div>
+</section>
+
+<!-- Tahap 4 -->
+<section class="stage" id="tahap-4" aria-labelledby="h4s">
+  <h2 id="h4s">Tahap 4: Analisis dan Evaluasi</h2>
+  <div class="card">
+    <div class="f"><label for="e1"><span>1. Kalimat terbuka adalah</span></label><textarea id="e1" data-k="t4_1" rows="2"></textarea></div>
+    <div class="f"><label for="e2"><span>2. Kalimat tertutup adalah</span></label><textarea id="e2" data-k="t4_2" rows="2"></textarea></div>
+    <div class="f"><label for="e3"><span>3. Bentuk umum PLSV adalah</span></label><textarea id="e3" data-k="t4_3" rows="2"></textarea></div>
+    <div class="f"><label for="e4"><span>4. Bagian yang masih sulit:</span></label><textarea id="e4" data-k="t4_4" rows="2"></textarea></div>
+  </div>
+  <div class="card">
+    <button class="btn" id="submit" type="button" style="width:100%">Submit jawaban</button>
+    <p id="status" role="status" style="margin:10px 0 0"></p>
+    <div id="hasil" hidden>
+      <textarea id="teks" rows="8" readonly aria-label="Rekap jawaban"></textarea>
+      <button class="btn ghost" id="salin" type="button" style="margin-top:8px">Salin jawaban</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<p id="gate" role="alert" style="color:#d9480f;font-weight:500;margin:8px 0"></p>
+<div class="nav">
+  <button class="btn ghost" id="prev" type="button">Tahap sebelumnya</button>
+  <button class="btn" id="next" type="button">Tahap berikutnya</button>
+</div>
+<div class="tools">
+  <button class="btn ghost" id="reset" type="button">Kosongkan jawaban</button>
+</div>
+</div>
+
+<script>
+(function(){
+  var NAMES=["Orientasi pada Masalah","Penyelidikan","Menyajikan Hasil","Analisis dan Evaluasi"];
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem("lkpd-pbl")||"{}")||{}; }catch(e){ store={}; }
+  function save(){ try{ localStorage.setItem("lkpd-pbl",JSON.stringify(store)); }catch(e){} }
+
+  function opts(list,ph){ return '<option value="">'+(ph||'Pilih…')+'</option>'+list.map(function(o){return '<option>'+o+'</option>';}).join(""); }
+
+  // Kegiatan 1
+  var K1=["4y − 7 = 5",
+  "Presiden ketiga Republik Indonesia adalah Prof. Dr. Ir H. B. J. Habibie.",
+  "p + 28 = 40",
+  "Pencipta lagu Indonesia Raya adalah WR. Supratman.",
+  "Bilangan dikalikan tiga dan kemudian dikurangi dengan lima sama dengan sepuluh",
+  "5 x 3 - 5 = 10",
+  "4 dikalikan dengan 3/4 , kemudian dikurangi dengan 2 kali 4 serta ditambah 1, maka hasilnya empat.",
+  "Bilangan prima terkecil adalah 3",
+  "Kota K adalah salah satu kota di Provinsi Jawa Barat.",
+  "Beijing adalah ibu kota negara Tiongkok."];
+  document.getElementById("k1").innerHTML=K1.map(function(t,i){
+    var n=i+1;
+    return '<div class="item"><div class="q"><i>'+n+'</i><span>'+t+'</span></div>'+
+    '<select aria-label="Kalimat '+n+': terbuka atau tertutup" data-k="k1_'+n+'_a">'+opts(["Terbuka","Tertutup"],"Jenis kalimat…")+'</select>'+
+    '<select aria-label="Kalimat '+n+': nilai kebenaran" data-k="k1_'+n+'_b">'+opts(["Benar","Salah","Belum dapat ditentukan"],"Nilai kebenaran…")+'</select>'+
+    '<div class="why"><textarea rows="2" placeholder="Alasan" aria-label="Alasan kalimat '+n+'" data-k="k1_'+n+'_c"></textarea></div></div>';
+  }).join("");
+
+  // Kegiatan 2
+  function isian(x,k,label){ return '<input inputmode="numeric" placeholder="?" data-k="k2_'+x+'_'+k+'" aria-label="'+label+' untuk x = '+x+'">'; }
+  document.getElementById("k2").innerHTML=[3,4,5,6].map(function(x){
+    return '<div class="mesin" data-x="'+x+'"><span class="bola">'+x+'</span><span class="op">× 3 ➜</span>'+isian(x,"m","Hasil kali 3")+
+    '<span class="op">− 5 ➜</span>'+isian(x,"l","Hasil akhir")+'<span class="lampu" aria-live="polite"></span>'+
+    '<select aria-label="Untuk x = '+x+', persamaan bernilai" data-k="k2_'+x+'_b">'+opts(["Benar","Salah"],"3x − 5 = 10 bernilai…")+'</select></div>';
+  }).join("");
+  function lampu(){
+    Array.prototype.forEach.call(document.querySelectorAll(".mesin"),function(m){
+      var x=+m.getAttribute("data-x"), i=m.querySelectorAll("input"), t=m.querySelector(".lampu");
+      var a=i[0].value.trim(), b=i[1].value.trim();
+      t.textContent=!a||!b?"💡 Isi kedua kotak":(+a!==3*x||+b!==3*x-5)?"🤔 Cek lagi hitunganmu":(+b===10?"🟢 Keluar 10, cocok!":"🔴 Belum 10");
+    });
+  }
+  document.getElementById("k2").addEventListener("input",lampu);
+
+  // Kegiatan 4
+  var K4=["x + 7 = 9","6 + c &gt; 10","4x − 3 = 6 − 8x","2a − 4 &lt; 32","x + 10y = 110","m = 8","2p = 10","−3y − 3 = 4y + 8","13 − 2m ≤ 9m","x<sup>2</sup> − 4 = 0"];
+  var KUNCI=[1,0,1,0,0,1,1,1,0,0];
+  var k4=document.getElementById("k4"), pilih=[];
+  try{ pilih=JSON.parse(store.peti||"[]"); }catch(e){}
+  if(!Array.isArray(pilih)||pilih.length!==K4.length) pilih=K4.map(function(){return 0;});
+  k4.innerHTML=K4.map(function(e,i){ return '<button type="button" data-i="'+i+'">'+e+'</button>'; }).join("");
+  function draw(){
+    Array.prototype.forEach.call(k4.children,function(b,i){ b.setAttribute("aria-pressed",pilih[i]?"true":"false"); });
+    var isi=K4.filter(function(e,i){return pilih[i];});
+    document.getElementById("jml").textContent=isi.length;
+    document.getElementById("isi").innerHTML=isi.map(function(e){return "<span>"+e+"</span>";}).join("")||"<i>masih kosong</i>";
+    document.getElementById("k4msg").textContent="";
+  }
+  function save4(){ store.peti=JSON.stringify(pilih); save(); draw(); }
+  k4.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var i=+b.getAttribute("data-i"); pilih[i]=pilih[i]?0:1; save4(); });
+  window.__k4reset=function(){ pilih=K4.map(function(){return 0;}); draw(); };
+  document.getElementById("k4clear").addEventListener("click",function(){ window.__k4reset(); save4(); });
+  document.getElementById("k4cek").addEventListener("click",function(){
+    var benar=0, salah=0, total=0;
+    KUNCI.forEach(function(k,i){ total+=k; if(pilih[i]){ if(k) benar++; else salah++; } });
+    document.getElementById("k4msg").textContent=!(benar+salah)?"Petimu masih kosong.":(benar===total&&!salah)?"🎉 Hebat! Semua harta PLSV ditemukan.":benar+" kartu tepat, "+salah+" kartu keliru, "+(total-benar)+" PLSV belum ditemukan. Coba lagi!";
+  });
+  draw();
+
+  // Restore + save fields
+  var fields=document.querySelectorAll("[data-k]");
+  Array.prototype.forEach.call(fields,function(el){
+    var v=store[el.getAttribute("data-k")];
+    if(v!=null) el.value=v;
+    el.addEventListener("input",function(){ store[el.getAttribute("data-k")]=el.value; save(); });
+    el.addEventListener("change",function(){ store[el.getAttribute("data-k")]=el.value; save(); });
+  });
+
+  lampu();
+
+  // Stages
+  var stages=[1,2,3,4].map(function(n){return document.getElementById("tahap-"+n);});
+  var nav=document.getElementById("steps");
+  nav.innerHTML=NAMES.map(function(nm,i){
+    return '<button type="button" data-i="'+i+'"><b>Tahap '+(i+1)+'</b><span>'+nm+'</span></button>';
+  }).join("");
+  var btns=nav.querySelectorAll("button");
+  var cur=0;
+  function show(i,scroll){
+    cur=i;
+    stages.forEach(function(s,j){ s.classList.toggle("on",j===i); });
+    Array.prototype.forEach.call(btns,function(b,j){ if(j===i) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
+    var p=document.getElementById("prev"), n=document.getElementById("next");
+    p.disabled=i===0; n.disabled=i===3;
+    if(i<3) n.textContent="Lanjut ke Tahap "+(i+2);
+    if(i>0) p.textContent="Kembali ke Tahap "+i;
+    document.querySelector("header.top").style.display=i===0?"":"none";
+    if(scroll) window.scrollTo({top:0});
+  }
+  // Kunci tahap: semua isian pada tahap sebelumnya harus terisi
+  function kurang(n){
+    var list=Array.prototype.slice.call(stages[n].querySelectorAll("[data-k]"));
+    if(n===0) list=[document.getElementById("kel"),document.getElementById("ang")].concat(list);
+    var kosong=list.filter(function(el){ return !el.value.trim(); });
+    if(n===1 && !pilih.some(Boolean)) kosong.push(document.querySelector("#k4 button"));
+    return kosong;
+  }
+  function boleh(i){ for(var n=0;n<i;n++){ if(kurang(n).length) return n; } return -1; }
+  function tegur(n){
+    show(n,false);
+    var k=kurang(n);
+    Array.prototype.forEach.call(document.querySelectorAll(".wajib"),function(e){ e.classList.remove("wajib"); });
+    k.forEach(function(e){ e.classList.add("wajib"); });
+    document.getElementById("gate").textContent="Lengkapi "+k.length+" isian bertanda merah di Tahap "+(n+1)+" sebelum lanjut.";
+    k[0].scrollIntoView({block:"center"}); k[0].focus({preventScroll:true});
+  }
+  function bersih(e){
+    var t=e.target;
+    if(t.value && t.value.trim()) t.classList.remove("wajib");
+    if(t.closest("#k4")) Array.prototype.forEach.call(document.querySelectorAll("#k4 .wajib"),function(x){ x.classList.remove("wajib"); });
+    if(!document.querySelector(".wajib")) document.getElementById("gate").textContent="";
+  }
+  ["input","change","click"].forEach(function(ev){ document.addEventListener(ev,bersih); });
+  function go(i,scroll){
+    var n=boleh(i);
+    if(n>=0){ tegur(n); return; }
+    document.getElementById("gate").textContent="";
+    show(i,scroll);
+    try{ history.replaceState(null,"","#tahap-"+(i+1)); }catch(e){}
+  }
+  Array.prototype.forEach.call(btns,function(b){ b.addEventListener("click",function(){ go(+b.getAttribute("data-i"),true); }); });
+  document.getElementById("prev").addEventListener("click",function(){ if(cur>0) go(cur-1,true); });
+  document.getElementById("next").addEventListener("click",function(){ if(cur<3) go(cur+1,true); });
+  function fromHash(){
+    var m=/^#tahap-([1-4])$/.exec(location.hash||"");
+    var i=m?+m[1]-1:0, n=boleh(i);
+    show(n>=0?n:i,false);
+  }
+  window.addEventListener("hashchange",fromHash);
+  fromHash();
+
+  // Submit
+  var sb=document.getElementById("submit"), st=document.getElementById("status");
+  function nama(el){
+    var l=el.getAttribute("aria-label");
+    if(!l){ var lb=document.querySelector('label[for="'+el.id+'"]'); l=lb?lb.textContent:el.getAttribute("data-k"); }
+    var c=el.closest(".card"), h=c&&c.querySelector("h3"), sec=el.closest("section");
+    return (sec?"Tahap "+sec.id.slice(-1)+" ":"")+(h?"("+h.textContent.split(":")[0]+") ":"")+l;
+  }
+  sb.addEventListener("click",function(){
+    var n=boleh(4);
+    if(n>=0){ tegur(n); return; }
+    var t="LKPD PBL: Kalimat Terbuka, Tertutup, dan PLSV\n\n";
+    Array.prototype.forEach.call(fields,function(el){ t+=nama(el)+": "+(el.value||"-")+"\n"; });
+    t+="\nKegiatan 4, isi peti PLSV: "+(K4.filter(function(e,i){return pilih[i];}).join("; ").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/<sup>2<\/sup>/g,"²")||"-");
+    document.getElementById("teks").value=t;
+    document.getElementById("hasil").hidden=false;
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));
+    a.download="Jawaban_LKPD_"+document.getElementById("kel").value.trim().replace(/[^\w-]+/g,"_")+".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    st.textContent="Jawaban tersimpan sebagai file. Kirimkan file tersebut kepada guru.";
+  });
+  document.getElementById("salin").addEventListener("click",function(){
+    var x=document.getElementById("teks"); x.select();
+    try{ document.execCommand("copy"); st.textContent="Jawaban disalin."; }catch(e){}
+  });
+
+  var rs=document.getElementById("reset");
+  rs.addEventListener("click",function(){
+    if(rs.getAttribute("data-sure")!=="1"){
+      rs.setAttribute("data-sure","1"); rs.textContent="Klik lagi untuk menghapus semua jawaban";
+      setTimeout(function(){ rs.removeAttribute("data-sure"); rs.textContent="Kosongkan jawaban"; },4000);
+      return;
+    }
+    store={}; save(); if(window.__k4reset) window.__k4reset();
+    document.getElementById("hasil").hidden=true; st.textContent="";
+    Array.prototype.forEach.call(fields,function(el){ el.value=""; }); lampu();
+    rs.removeAttribute("data-sure"); rs.textContent="Kosongkan jawaban";
+  });
+})();
+</script>
+</body>
+</html>
