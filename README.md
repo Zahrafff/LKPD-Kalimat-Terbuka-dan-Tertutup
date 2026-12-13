@@ -1,0 +1,1 @@
+# LKPD-Kalimat-Terbuka-dan-Tertutup
